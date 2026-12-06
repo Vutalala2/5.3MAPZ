@@ -1,0 +1,109 @@
+
+#include <iostream>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode(int x) {
+        val = x;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+class Solution {
+public:
+    TreeNode* invertTree(TreeNode* root) {
+
+        // Якщо дерево порожнє
+        if (root == nullptr) {
+            return nullptr;
+        }
+
+        // Міняємо місцями ліве та праве піддерева
+        TreeNode* temp = root->left;
+        root->left = root->right;
+        root->right = temp;
+
+        // Інвертуємо дочірні піддерева
+        invertTree(root->left);
+        invertTree(root->right);
+
+        return root;
+    }
+};
+
+// Виведення дерева у порядку обходу рівнів
+void printTree(TreeNode* root) {
+    if (root == nullptr) {
+        cout << "[]";
+        return;
+    }
+
+    TreeNode* queue[100];
+    int front = 0, rear = 0;
+
+    queue[rear++] = root;
+
+    while (front < rear) {
+        TreeNode* current = queue[front++];
+
+        if (current == nullptr) {
+            cout << "null ";
+            continue;
+        }
+
+        cout << current->val << " ";
+
+        if (rear < 100) {
+            queue[rear++] = current->left;
+        }
+
+        if (rear < 100) {
+            queue[rear++] = current->right;
+        }
+    }
+
+    cout << endl;
+}
+
+int main() {
+    Solution solution;
+
+    // Example 1: [4,2,7,1,3,6,9]
+    TreeNode* root1 = new TreeNode(4);
+    root1->left = new TreeNode(2);
+    root1->right = new TreeNode(7);
+    root1->left->left = new TreeNode(1);
+    root1->left->right = new TreeNode(3);
+    root1->right->left = new TreeNode(6);
+    root1->right->right = new TreeNode(9);
+
+    solution.invertTree(root1);
+
+    cout << "Example 1: ";
+    printTree(root1);
+
+    // Example 2: [2,1,3]
+    TreeNode* root2 = new TreeNode(2);
+    root2->left = new TreeNode(1);
+    root2->right = new TreeNode(3);
+
+    solution.invertTree(root2);
+
+    cout << "Example 2: ";
+    printTree(root2);
+
+    // Example 3: []
+    TreeNode* root3 = nullptr;
+
+    solution.invertTree(root3);
+
+    cout << "Example 3: ";
+    printTree(root3);
+
+    return 0;
+}
